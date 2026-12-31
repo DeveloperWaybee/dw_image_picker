@@ -65,7 +65,9 @@ class ImageFileCompressEngine(
 
                     val file = File(imageDirectory, fileName)
 
-                    context.contentResolver.openOutputStream(Uri.fromFile(file)).use { os ->
+                    val outputStream = context.contentResolver.openOutputStream(Uri.fromFile(file))
+                        ?: error("Unable to open output stream for ${file.absolutePath}")
+                    outputStream.use { os ->
                         val compressQuality = ((quality ?: 0.9) * 100).toInt()
                         bitmap.compress(compressFormat, compressQuality, os)
                     }
